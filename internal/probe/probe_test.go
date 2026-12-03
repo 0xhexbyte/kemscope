@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/guard"
-	"github.com/redteampartners/pqscan/internal/middlebox"
-	"github.com/redteampartners/pqscan/internal/result"
-	"github.com/redteampartners/pqscan/internal/testcert"
+	"github.com/redteampartners/kemscope/internal/guard"
+	"github.com/redteampartners/kemscope/internal/middlebox"
+	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/redteampartners/kemscope/internal/testcert"
 )
 
 var (
@@ -379,7 +379,7 @@ func sshServer(t *testing.T, waitForClient bool, banner string, pkt []byte) int 
 				br := bufio.NewReader(c)
 				if waitForClient {
 					line, _ := br.ReadString('\n')
-					if !strings.HasPrefix(line, "SSH-2.0-pqscan") {
+					if !strings.HasPrefix(line, "SSH-2.0-kemscope") {
 						return
 					}
 				}

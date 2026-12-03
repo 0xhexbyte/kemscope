@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/tlsrec"
+	"github.com/redteampartners/kemscope/internal/tlsrec"
 )
 
 // Modes.

@@ -1,4 +1,4 @@
-# pqscan — in-house post-quantum readiness scanner: build plan (v0, pre-review)
+# kemscope — in-house post-quantum readiness scanner: build plan (v0, pre-review)
 
 Context: modelled on areyouquantumsafe.com (Cantina Security). That tool takes a domain, enumerates hosts from Certificate Transparency logs, and checks each host for hybrid post-quantum key exchange on 443 (TLS 1.3 groups X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024) and 22 (SSH kex mlkem768x25519-sha256 / sntrup761x25519-sha512). kemscope reproduces and extends that check, and is validated host by host against it on a reference domain.
 Two uses: an internal CLI for security engagements, and a hosted public web tool.
@@ -24,7 +24,7 @@ Per-host verdicts:
 
 ## 2. Two products, one engine
 
-| | Internal CLI (`pqscan`) | Public web tool |
+| | Internal CLI (`kemscope`) | Public web tool |
 |---|---|---|
 | Who | Team, client engagements | Anyone on the website |
 | Input | domain, host list, CIDR, internal DNS | one domain |
@@ -36,9 +36,9 @@ Per-host verdicts:
 ## 3. Repo layout
 
 ```
-pqscan/
-  cmd/pqscan/          CLI
-  cmd/pqscan-web/      HTTP API + worker
+kemscope/
+  cmd/kemscope/          CLI
+  cmd/kemscope-web/      HTTP API + worker
   internal/discover/   crt.sh + Cert Spotter + DNS
   internal/probe/      tls.go, ssh.go, hygiene.go
   internal/classify/   verdicts, provider detection (Cloudflare/AWS/Azure/Akamai)
@@ -76,7 +76,7 @@ Three handshakes per host:port, always dialling the validated resolved IP (see 6
 TLS 1.0/1.1 and TLS 1.2 static-RSA kex. Go's crypto/tls disables these, so hand-build a minimal ClientHello in raw bytes and parse ServerHello (~150 lines, no deps).
 
 ### 4.4 SSH probe
-No auth. Connect, read banner, send `SSH-2.0-pqscan_1.0`, read one binary packet (server KEXINIT, unencrypted), parse `kex_algorithms`; look for mlkem768x25519-sha256, sntrup761x25519-sha512 (+ @openssh.com variant). Record banner.
+No auth. Connect, read banner, send `SSH-2.0-kemscope_1.0`, read one binary packet (server KEXINIT, unencrypted), parse `kex_algorithms`; look for mlkem768x25519-sha256, sntrup761x25519-sha512 (+ @openssh.com variant). Record banner.
 
 ### 4.5 Classification + provider detection
 - Provider from published IP ranges (Cloudflare ips-v4/v6, AWS ip-ranges.json, refreshed daily) + headers (`server`, `cf-ray`, `x-amz-cf-id`) from one HEAD + cert issuer patterns.
@@ -117,19 +117,19 @@ Verify each against vendor docs.
 
 ## 5. Internal CLI
 ```
-pqscan scan example.com
-pqscan scan example.com -p 443,8443,22,993
-pqscan scan --hosts internal.txt --allow-private
-pqscan scan example.com -o report.html
-pqscan scan example.com --json | jq ...
-pqscan diff before.json after.json
+kemscope scan example.com
+kemscope scan example.com -p 443,8443,22,993
+kemscope scan --hosts internal.txt --allow-private
+kemscope scan example.com -o report.html
+kemscope scan example.com --json | jq ...
+kemscope diff before.json after.json
 ```
 HTML report: summary, per-host table, fixes grouped by provider, methodology appendix, branding; print to PDF. No telemetry; only network calls are to targets and CT APIs.
 
 ## 6. Public web tool
 
 ### 6.1 Architecture
-Browser → Cloudflare (WAF, Turnstile) → pqscan-web API (Go) → job queue → worker pool (same engine); SQLite/Postgres. Host on a VM/container with fixed egress IP (not Workers: no TLS group control).
+Browser → Cloudflare (WAF, Turnstile) → kemscope-web API (Go) → job queue → worker pool (same engine); SQLite/Postgres. Host on a VM/container with fixed egress IP (not Workers: no TLS group control).
 - `POST /api/scan {domain, turnstileToken}` → `{jobId}`
 - `GET /api/scan/:id` → progress + results (poll or SSE)
 - `GET /r/:token` → results page (unguessable token)

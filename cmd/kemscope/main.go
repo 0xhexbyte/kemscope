@@ -1,4 +1,4 @@
-// Command pqscan checks hosts for hybrid post-quantum key exchange.
+// Command kemscope checks hosts for hybrid post-quantum key exchange.
 package main
 
 import (
@@ -10,25 +10,25 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/discover"
-	"github.com/redteampartners/pqscan/internal/guard"
-	"github.com/redteampartners/pqscan/internal/probe"
-	"github.com/redteampartners/pqscan/internal/report"
-	"github.com/redteampartners/pqscan/internal/result"
-	"github.com/redteampartners/pqscan/internal/scan"
-	"github.com/redteampartners/pqscan/internal/validate"
+	"github.com/redteampartners/kemscope/internal/discover"
+	"github.com/redteampartners/kemscope/internal/guard"
+	"github.com/redteampartners/kemscope/internal/probe"
+	"github.com/redteampartners/kemscope/internal/report"
+	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/redteampartners/kemscope/internal/scan"
+	"github.com/redteampartners/kemscope/internal/validate"
 )
 
 const usage = `usage:
-  pqscan scan [flags] <domain>
-  pqscan scan [flags] --hosts file.txt
-  pqscan selftest
-  pqscan version
+  kemscope scan [flags] <domain>
+  kemscope scan [flags] --hosts file.txt
+  kemscope selftest
+  kemscope version
 `
 
 func main() {
 	if err := probe.SelfTest(); err != nil {
-		fmt.Fprintln(os.Stderr, "pqscan:", err)
+		fmt.Fprintln(os.Stderr, "kemscope:", err)
 		os.Exit(2)
 	}
 	if len(os.Args) < 2 {
@@ -39,7 +39,7 @@ func main() {
 	case "selftest":
 		fmt.Println("self-test OK: probe A offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024")
 	case "version":
-		fmt.Println("pqscan", result.ScannerVersion)
+		fmt.Println("kemscope", result.ScannerVersion)
 	case "scan":
 		os.Exit(runScan(os.Args[2:]))
 	default:
@@ -73,7 +73,7 @@ func runScan(args []string) int {
 	}
 	ps, err := discover.ParsePorts(*ports)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "pqscan:", err)
+		fmt.Fprintln(os.Stderr, "kemscope:", err)
 		return 2
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
@@ -93,20 +93,20 @@ func runScan(args []string) int {
 	case *hostsFile != "":
 		f, err := os.Open(*hostsFile)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pqscan:", err)
+			fmt.Fprintln(os.Stderr, "kemscope:", err)
 			return 2
 		}
 		hosts, err = discover.ParseHostsFile(f)
 		f.Close()
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pqscan:", err)
+			fmt.Fprintln(os.Stderr, "kemscope:", err)
 			return 2
 		}
 		disc.Source = "hosts-file"
 	case domain != "":
 		d, err := validate.Domain(domain)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pqscan:", err)
+			fmt.Fprintln(os.Stderr, "kemscope:", err)
 			return 2
 		}
 		domain = d
@@ -116,15 +116,15 @@ func runScan(args []string) int {
 		if !ok || *noCache {
 			fmt.Fprintf(os.Stderr, "querying Cert Spotter for %s ...\n", domain)
 			disc.Source = "certspotter"
-			entries, err := (&discover.CertSpotter{APIKey: os.Getenv("PQSCAN_CERTSPOTTER_KEY")}).Fetch(ctx, domain)
+			entries, err := (&discover.CertSpotter{APIKey: os.Getenv("KEMSCOPE_CERTSPOTTER_KEY")}).Fetch(ctx, domain)
 			if err != nil {
-				fmt.Fprintln(os.Stderr, "pqscan: Cert Spotter failed, falling back to crt.sh:", err)
+				fmt.Fprintln(os.Stderr, "kemscope: Cert Spotter failed, falling back to crt.sh:", err)
 				disc.Source = "crt.sh"
 				fmt.Fprintf(os.Stderr, "querying crt.sh for %s (can take a minute) ...\n", domain)
 				entries, err = (&discover.Crtsh{}).Fetch(ctx, domain)
 			}
 			if err != nil {
-				fmt.Fprintln(os.Stderr, "pqscan: CT discovery failed, scanning apex and www only:", err)
+				fmt.Fprintln(os.Stderr, "kemscope: CT discovery failed, scanning apex and www only:", err)
 				disc.Error = err.Error()
 			}
 			n := discover.Normalize(entries, domain)
@@ -154,7 +154,7 @@ func runScan(args []string) int {
 	js, _ := json.MarshalIndent(res, "", "  ")
 	if *out != "" {
 		if err := os.WriteFile(*out, append(js, '\n'), 0o644); err != nil {
-			fmt.Fprintln(os.Stderr, "pqscan:", err)
+			fmt.Fprintln(os.Stderr, "kemscope:", err)
 			return 1
 		}
 	}

@@ -14,10 +14,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/classify"
-	"github.com/redteampartners/pqscan/internal/guard"
-	"github.com/redteampartners/pqscan/internal/result"
-	"github.com/redteampartners/pqscan/internal/tlsrec"
+	"github.com/redteampartners/kemscope/internal/classify"
+	"github.com/redteampartners/kemscope/internal/guard"
+	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/redteampartners/kemscope/internal/tlsrec"
 )
 
 // Prober holds the shared dialing policy. One Prober can be used concurrently.
@@ -116,7 +116,7 @@ func PaddingALPN(extra int) []string {
 		if n < 8 {
 			n = 8
 		}
-		prefix := "pqscan-pad-" + strconv.Itoa(i) + "-"
+		prefix := "kemscope-pad-" + strconv.Itoa(i) + "-"
 		if n < len(prefix) {
 			prefix = prefix[:n]
 		}

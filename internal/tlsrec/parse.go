@@ -40,7 +40,7 @@ var HRRRandom = [32]byte{
 
 var errShort = errors.New("tlsrec: truncated message")
 
-// ClientHello is the subset of a ClientHello that pqscan inspects.
+// ClientHello is the subset of a ClientHello that kemscope inspects.
 type ClientHello struct {
 	LegacyVersion     uint16
 	CipherSuites      []uint16
@@ -52,7 +52,7 @@ type ClientHello struct {
 }
 
 // ServerHello is the subset of a ServerHello (or HelloRetryRequest) that
-// pqscan inspects.
+// kemscope inspects.
 type ServerHello struct {
 	LegacyVersion   uint16
 	Random          [32]byte

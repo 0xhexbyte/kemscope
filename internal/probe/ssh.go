@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/classify"
-	"github.com/redteampartners/pqscan/internal/result"
+	"github.com/redteampartners/kemscope/internal/classify"
+	"github.com/redteampartners/kemscope/internal/result"
 )
 
 // SSH limits (plan R5).
@@ -25,7 +25,7 @@ const (
 )
 
 // ClientBanner is sent immediately after connecting.
-const ClientBanner = "SSH-2.0-pqscan_0.1"
+const ClientBanner = "SSH-2.0-kemscope_0.1"
 
 // SSHPQKex are the post-quantum hybrid kex names (exact match).
 var SSHPQKex = []string{"mlkem768x25519-sha256", "sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com"}

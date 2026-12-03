@@ -33,7 +33,7 @@ func Generate(rsaKey bool, names ...string) (certPEM, keyPEM []byte, err error) 
 	serial, _ := rand.Int(rand.Reader, big.NewInt(1<<62))
 	tmpl := &x509.Certificate{
 		SerialNumber:          serial,
-		Subject:               pkix.Name{CommonName: "pqscan testlab", Organization: []string{"pqscan testlab"}},
+		Subject:               pkix.Name{CommonName: "kemscope testlab", Organization: []string{"kemscope testlab"}},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(365 * 24 * time.Hour),
 		KeyUsage:              x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment,

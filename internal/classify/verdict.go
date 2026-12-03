@@ -3,8 +3,8 @@
 package classify
 
 import (
-	"github.com/redteampartners/pqscan/internal/result"
-	"github.com/redteampartners/pqscan/internal/tlsrec"
+	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/redteampartners/kemscope/internal/tlsrec"
 )
 
 // Error classes recorded on probes.

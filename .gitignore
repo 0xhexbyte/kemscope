@@ -1,5 +1,5 @@
-/pqscan
-/pqscan-web
+/kemscope
+/kemscope-web
 /bin/
 *.db
 *.db-wal

@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-// CTEntry is one crt.sh JSON row (fields used by pqscan).
+// CTEntry is one crt.sh JSON row (fields used by kemscope).
 type CTEntry struct {
 	NameValue      string `json:"name_value"`
 	NotBefore      string `json:"not_before"`
@@ -70,7 +70,7 @@ func (c *Crtsh) Fetch(ctx context.Context, domain string) ([]CTEntry, error) {
 			}
 		}
 		req, _ := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
-		req.Header.Set("User-Agent", "pqscan/0.1 (+post-quantum readiness scanner)")
+		req.Header.Set("User-Agent", "kemscope/0.1 (+post-quantum readiness scanner)")
 		resp, err := hc.Do(req)
 		if err != nil {
 			lastErr = err
@@ -191,13 +191,13 @@ type FileCache struct {
 	TTL time.Duration
 }
 
-// DefaultCacheDir is ~/Library/Caches/pqscan (or OS equivalent).
+// DefaultCacheDir is ~/Library/Caches/kemscope (or OS equivalent).
 func DefaultCacheDir() string {
 	d, err := os.UserCacheDir()
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(d, "pqscan", "crtsh")
+	return filepath.Join(d, "kemscope", "crtsh")
 }
 
 // Get returns cached names for domain if fresh.
@@ -307,7 +307,7 @@ func ResolveAll(ctx context.Context, r *net.Resolver, names []string, concurrenc
 func WildcardDNS(ctx context.Context, r *net.Resolver, domain string) bool {
 	b := make([]byte, 8)
 	_, _ = rand.Read(b)
-	res := Resolve(ctx, r, "pqscan-"+hex.EncodeToString(b)+"."+domain)
+	res := Resolve(ctx, r, "kemscope-"+hex.EncodeToString(b)+"."+domain)
 	return res.Err == nil
 }
 

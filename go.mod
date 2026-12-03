@@ -1,4 +1,4 @@
-module github.com/redteampartners/pqscan
+module github.com/redteampartners/kemscope
 
 go 1.26.0
 

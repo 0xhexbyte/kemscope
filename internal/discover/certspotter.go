@@ -50,7 +50,7 @@ func (c *CertSpotter) Fetch(ctx context.Context, domain string) ([]CTEntry, erro
 			q.Set("after", after)
 		}
 		req, _ := http.NewRequestWithContext(ctx, http.MethodGet, base+"?"+q.Encode(), nil)
-		req.Header.Set("User-Agent", "pqscan/0.1 (+post-quantum readiness scanner)")
+		req.Header.Set("User-Agent", "kemscope/0.1 (+post-quantum readiness scanner)")
 		if c.APIKey != "" {
 			req.Header.Set("Authorization", "Bearer "+c.APIKey)
 		}

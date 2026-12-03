@@ -35,7 +35,7 @@ func GroupName(id uint16) string {
 	return fmt.Sprintf("0x%04x", id)
 }
 
-// IsPQGroup reports whether id is a hybrid post-quantum group pqscan counts as
+// IsPQGroup reports whether id is a hybrid post-quantum group kemscope counts as
 // PQ-ready.
 func IsPQGroup(id uint16) bool {
 	switch id {

@@ -11,7 +11,7 @@ import (
 // SchemaVersion is bumped on incompatible changes to the JSON output.
 const SchemaVersion = 1
 
-// ScannerVersion is the pqscan release.
+// ScannerVersion is the kemscope release.
 const ScannerVersion = "0.1.0"
 
 // Verdicts.

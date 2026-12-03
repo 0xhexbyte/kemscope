@@ -11,7 +11,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/redteampartners/pqscan/internal/middlebox"
+	"github.com/redteampartners/kemscope/internal/middlebox"
 )
 
 func main() {

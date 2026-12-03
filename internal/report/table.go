@@ -7,7 +7,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/redteampartners/pqscan/internal/result"
+	"github.com/redteampartners/kemscope/internal/result"
 )
 
 func s(p *string) string {

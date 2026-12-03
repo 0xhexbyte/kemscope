@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/redteampartners/pqscan/internal/result"
+	"github.com/redteampartners/kemscope/internal/result"
 )
 
 // CertInfo summarises the leaf certificate from a handshake. The chain is
