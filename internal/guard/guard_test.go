@@ -199,7 +199,7 @@ func TestIPLimiter(t *testing.T) {
 	if _, err := l.Acquire(tctx, ip); err == nil {
 		t.Fatal("third acquire should block")
 	}
-	other, err := l.Acquire(tctx, netip.MustParseAddr("5.6.7.8"))
+	other, err := l.Acquire(ctx, netip.MustParseAddr("5.6.7.8"))
 	if err != nil {
 		t.Fatal("other IP should not be limited")
 	}
