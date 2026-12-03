@@ -35,6 +35,9 @@ type Crtsh struct {
 	BaseURL string // default https://crt.sh/
 	HTTP    *http.Client
 	Retries int
+	// Backoff is the base wait between attempts; it doubles each retry.
+	// crt.sh answers slow queries with fast 502s, so this must be seconds.
+	Backoff time.Duration
 }
 
 // Fetch returns the unexpired, deduplicated certificate entries for *.domain.
@@ -45,18 +48,23 @@ func (c *Crtsh) Fetch(ctx context.Context, domain string) ([]CTEntry, error) {
 	}
 	hc := c.HTTP
 	if hc == nil {
-		hc = &http.Client{Timeout: 30 * time.Second}
+		// A query for a mid-sized domain routinely takes 30-50s on crt.sh.
+		hc = &http.Client{Timeout: 120 * time.Second}
 	}
 	u := base + "?q=" + url.QueryEscape("%."+domain) + "&output=json&exclude=expired&deduplicate=Y"
 	retries := c.Retries
 	if retries == 0 {
-		retries = 3
+		retries = 5
+	}
+	backoff := c.Backoff
+	if backoff == 0 {
+		backoff = 5 * time.Second
 	}
 	var lastErr error
 	for i := 0; i < retries; i++ {
 		if i > 0 {
 			select {
-			case <-time.After(time.Duration(i*2) * time.Second):
+			case <-time.After(backoff << (i - 1)):
 			case <-ctx.Done():
 				return nil, ctx.Err()
 			}
@@ -98,7 +106,7 @@ type Names struct {
 }
 
 func parseTime(s string) time.Time {
-	for _, l := range []string{"2006-01-02T15:04:05.999999999", "2006-01-02T15:04:05"} {
+	for _, l := range []string{time.RFC3339Nano, "2006-01-02T15:04:05.999999999", "2006-01-02T15:04:05"} {
 		if t, err := time.Parse(l, s); err == nil {
 			return t
 		}

@@ -71,7 +71,7 @@ func TestFetchRetries(t *testing.T) {
 		w.Write([]byte(`[]`))
 	}))
 	defer srv.Close()
-	if _, err := (&Crtsh{BaseURL: srv.URL + "/"}).Fetch(context.Background(), "x.com"); err != nil || calls != 2 {
+	if _, err := (&Crtsh{BaseURL: srv.URL + "/", Backoff: time.Millisecond}).Fetch(context.Background(), "x.com"); err != nil || calls != 2 {
 		t.Fatalf("err=%v calls=%d", err, calls)
 	}
 }

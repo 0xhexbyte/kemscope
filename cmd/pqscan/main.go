@@ -112,13 +112,19 @@ func runScan(args []string) int {
 		domain = d
 		cache := &discover.FileCache{Dir: discover.DefaultCacheDir(), TTL: 24 * time.Hour}
 		ns, ok := cache.Get(domain)
-		disc.Source = "crt.sh (cache)"
+		disc.Source = "ct (cache)"
 		if !ok || *noCache {
-			disc.Source = "crt.sh"
-			fmt.Fprintf(os.Stderr, "querying crt.sh for %s ...\n", domain)
-			entries, err := (&discover.Crtsh{}).Fetch(ctx, domain)
+			fmt.Fprintf(os.Stderr, "querying Cert Spotter for %s ...\n", domain)
+			disc.Source = "certspotter"
+			entries, err := (&discover.CertSpotter{APIKey: os.Getenv("PQSCAN_CERTSPOTTER_KEY")}).Fetch(ctx, domain)
 			if err != nil {
-				fmt.Fprintln(os.Stderr, "pqscan: crt.sh failed, scanning apex and www only:", err)
+				fmt.Fprintln(os.Stderr, "pqscan: Cert Spotter failed, falling back to crt.sh:", err)
+				disc.Source = "crt.sh"
+				fmt.Fprintf(os.Stderr, "querying crt.sh for %s (can take a minute) ...\n", domain)
+				entries, err = (&discover.Crtsh{}).Fetch(ctx, domain)
+			}
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "pqscan: CT discovery failed, scanning apex and www only:", err)
 				disc.Error = err.Error()
 			}
 			n := discover.Normalize(entries, domain)
