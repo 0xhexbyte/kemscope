@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/tlsrec"
+	"github.com/0xhexbyte/kemscope/internal/tlsrec"
 )
 
 // captureConn accepts writes and fails reads, so a TLS client writes its

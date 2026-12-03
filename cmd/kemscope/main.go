@@ -10,13 +10,13 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/discover"
-	"github.com/redteampartners/kemscope/internal/guard"
-	"github.com/redteampartners/kemscope/internal/probe"
-	"github.com/redteampartners/kemscope/internal/report"
-	"github.com/redteampartners/kemscope/internal/result"
-	"github.com/redteampartners/kemscope/internal/scan"
-	"github.com/redteampartners/kemscope/internal/validate"
+	"github.com/0xhexbyte/kemscope/internal/discover"
+	"github.com/0xhexbyte/kemscope/internal/guard"
+	"github.com/0xhexbyte/kemscope/internal/probe"
+	"github.com/0xhexbyte/kemscope/internal/report"
+	"github.com/0xhexbyte/kemscope/internal/result"
+	"github.com/0xhexbyte/kemscope/internal/scan"
+	"github.com/0xhexbyte/kemscope/internal/validate"
 )
 
 const usage = `usage:

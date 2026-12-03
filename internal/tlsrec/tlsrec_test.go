@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/redteampartners/kemscope/internal/testcert"
+	"github.com/0xhexbyte/kemscope/internal/testcert"
 )
 
 // handshake runs a client/server handshake over net.Pipe and returns what the

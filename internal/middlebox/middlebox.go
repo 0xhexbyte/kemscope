@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/tlsrec"
+	"github.com/0xhexbyte/kemscope/internal/tlsrec"
 )
 
 // Modes.

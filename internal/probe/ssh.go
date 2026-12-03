@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/classify"
-	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/0xhexbyte/kemscope/internal/classify"
+	"github.com/0xhexbyte/kemscope/internal/result"
 )
 
 // SSH limits (plan R5).

@@ -1,4 +1,4 @@
-module github.com/redteampartners/kemscope
+module github.com/0xhexbyte/kemscope
 
 go 1.26.0
 

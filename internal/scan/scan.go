@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/classify"
-	"github.com/redteampartners/kemscope/internal/discover"
-	"github.com/redteampartners/kemscope/internal/guard"
-	"github.com/redteampartners/kemscope/internal/probe"
-	"github.com/redteampartners/kemscope/internal/result"
+	"github.com/0xhexbyte/kemscope/internal/classify"
+	"github.com/0xhexbyte/kemscope/internal/discover"
+	"github.com/0xhexbyte/kemscope/internal/guard"
+	"github.com/0xhexbyte/kemscope/internal/probe"
+	"github.com/0xhexbyte/kemscope/internal/result"
 )
 
 // Config controls a scan.

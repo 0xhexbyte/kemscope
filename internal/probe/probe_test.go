@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/redteampartners/kemscope/internal/guard"
-	"github.com/redteampartners/kemscope/internal/middlebox"
-	"github.com/redteampartners/kemscope/internal/result"
-	"github.com/redteampartners/kemscope/internal/testcert"
+	"github.com/0xhexbyte/kemscope/internal/guard"
+	"github.com/0xhexbyte/kemscope/internal/middlebox"
+	"github.com/0xhexbyte/kemscope/internal/result"
+	"github.com/0xhexbyte/kemscope/internal/testcert"
 )
 
 var (
