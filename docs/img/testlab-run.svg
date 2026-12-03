@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1337" height="387" viewBox="0 0 1337 387" role="img" aria-label="kemscope scanning the local testlab">
+<style>text{font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13px;white-space:pre}</style>
+<rect x="0.5" y="0.5" width="1336" height="386" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M1 38V11a10 10 0 0 1 10-10h1315 a10 10 0 0 1 10 10v27z" fill="#161b22"/>
+<line x1="1" y1="38" x2="1336" y2="38" stroke="#30363d"/>
+<circle cx="20" cy="19" r="6" fill="#ff5f57"/><circle cx="40" cy="19" r="6" fill="#febc2e"/><circle cx="60" cy="19" r="6" fill="#28c840"/>
+<text x="668" y="23" fill="#8b949e" text-anchor="middle" style="font-family:-apple-system,Segoe UI,sans-serif">kemscope — testlab</text>
+<text x="22.0" y="60" fill="#3fb950" font-weight="600" xml:space="preserve" textLength="15.7" lengthAdjust="spacingAndGlyphs">$ </text>
+<text x="37.7" y="60" fill="#e6edf3" font-weight="600" xml:space="preserve" textLength="430.6" lengthAdjust="spacingAndGlyphs">kemscope scan --hosts testlab/lab.hosts --allow-private</text>
+<text x="22.0" y="81" fill="#8b949e" xml:space="preserve" textLength="117.5" lengthAdjust="spacingAndGlyphs">7 names to scan</text>
+<text x="22.0" y="102" fill="#8b949e" xml:space="preserve" textLength="164.4" lengthAdjust="spacingAndGlyphs">probing 7/7 endpoints</text>
+<text x="22.0" y="123" fill="#79c0ff" font-weight="600" xml:space="preserve" textLength="1080.5" lengthAdjust="spacingAndGlyphs">HOST               PORT      IP         VERDICT                    PQ GROUP                    PREFERRED       VERSION               NOTES</text>
+<text x="22.0" y="144" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">classic.lab        8443/tls  127.0.0.1  </text>
+<text x="335.2" y="144" fill="#f85149" font-weight="600" xml:space="preserve" textLength="94.0" lengthAdjust="spacingAndGlyphs">classic-only</text>
+<text x="429.2" y="144" fill="#e6edf3" xml:space="preserve" textLength="634.2" lengthAdjust="spacingAndGlyphs">               -                           X25519          TLS1.3                </text>
+<text x="22.0" y="165" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">intolerant.lab     8445/tls  127.0.0.1  </text>
+<text x="335.2" y="165" fill="#bc8cff" font-weight="600" xml:space="preserve" textLength="101.8" lengthAdjust="spacingAndGlyphs">pq-intolerant</text>
+<text x="437.0" y="165" fill="#e6edf3" xml:space="preserve" textLength="751.7" lengthAdjust="spacingAndGlyphs">              -                           X25519          TLS1.3                clienthello-size</text>
+<text x="22.0" y="186" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">legacy.lab         8444/tls  127.0.0.1  </text>
+<text x="335.2" y="186" fill="#f85149" font-weight="600" xml:space="preserve" textLength="94.0" lengthAdjust="spacingAndGlyphs">classic-only</text>
+<text x="429.2" y="186" fill="#e6edf3" xml:space="preserve" textLength="884.8" lengthAdjust="spacingAndGlyphs">               -                           X25519          TLS1.2                tls12-only TLS1.0 TLS1.1 RSA-kex</text>
+<text x="22.0" y="207" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">not-preferred.lab  8442/tls  127.0.0.1  </text>
+<text x="335.2" y="207" fill="#d29922" font-weight="600" xml:space="preserve" textLength="195.8" lengthAdjust="spacingAndGlyphs">pq-accepted-not-preferred</text>
+<text x="531.0" y="207" fill="#e6edf3" xml:space="preserve" textLength="532.4" lengthAdjust="spacingAndGlyphs">  X25519MLKEM768              X25519          TLS1.3                </text>
+<text x="22.0" y="228" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">pq-ready.lab       8441/tls  127.0.0.1  </text>
+<text x="335.2" y="228" fill="#3fb950" font-weight="600" xml:space="preserve" textLength="62.6" lengthAdjust="spacingAndGlyphs">pq-ready</text>
+<text x="397.8" y="228" fill="#e6edf3" xml:space="preserve" textLength="665.5" lengthAdjust="spacingAndGlyphs">                   X25519MLKEM768              X25519MLKEM768  TLS1.3                </text>
+<text x="22.0" y="249" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">ssh-classic.lab    2232/ssh  127.0.0.1  </text>
+<text x="335.2" y="249" fill="#f85149" font-weight="600" xml:space="preserve" textLength="94.0" lengthAdjust="spacingAndGlyphs">classic-only</text>
+<text x="429.2" y="249" fill="#e6edf3" xml:space="preserve" textLength="634.2" lengthAdjust="spacingAndGlyphs">               -                           -               SSH-2.0-OpenSSH_8.4   </text>
+<text x="22.0" y="270" fill="#e6edf3" xml:space="preserve" textLength="313.2" lengthAdjust="spacingAndGlyphs">ssh-pq.lab         2231/ssh  127.0.0.1  </text>
+<text x="335.2" y="270" fill="#3fb950" font-weight="600" xml:space="preserve" textLength="62.6" lengthAdjust="spacingAndGlyphs">pq-ready</text>
+<text x="397.8" y="270" fill="#e6edf3" xml:space="preserve" textLength="665.5" lengthAdjust="spacingAndGlyphs">                   mlkem768x25519-sha256 (+2)  -               SSH-2.0-OpenSSH_10.0  </text>
+<text x="22.0" y="312" fill="#3fb950" font-weight="600" xml:space="preserve" textLength="321.0" lengthAdjust="spacingAndGlyphs">2 of 7 answering endpoints PQ-ready (29%)</text>
+<text x="343.0" y="312" fill="#e6edf3" xml:space="preserve" textLength="775.2" lengthAdjust="spacingAndGlyphs"> | not preferred 1, classic-only 3, pq-intolerant 1, unreachable TLS 0, skipped 0, ssh-only hosts 2</text>
+<text x="22.0" y="333" fill="#8b949e" xml:space="preserve" textLength="438.5" lengthAdjust="spacingAndGlyphs">Discovery: hosts-file, 7 names, 7 resolved, 0 unresolved</text>
+<text x="22.0" y="354" fill="#8b949e" xml:space="preserve" textLength="642.1" lengthAdjust="spacingAndGlyphs">Key exchange only, point in time. CDN-fronted hosts: only the edge hop was tested.</text>
+</svg>

@@ -1,0 +1,8 @@
+# kemscope testlab targets (see docker-compose.yml)
+pq-ready.lab:8441        127.0.0.1
+not-preferred.lab:8442   127.0.0.1
+classic.lab:8443         127.0.0.1
+legacy.lab:8444          127.0.0.1
+intolerant.lab:8445      127.0.0.1
+ssh-pq.lab:2231/ssh      127.0.0.1
+ssh-classic.lab:2232/ssh 127.0.0.1

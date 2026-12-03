@@ -161,7 +161,17 @@ func runScan(args []string) int {
 	if *asJSON {
 		os.Stdout.Write(append(js, '\n'))
 	} else {
-		report.Table(os.Stdout, res, *verbose)
+		report.Table(os.Stdout, res, *verbose, useColor())
 	}
 	return 0
+}
+
+// useColor reports whether stdout is a terminal that wants colour
+// (https://no-color.org).
+func useColor() bool {
+	if os.Getenv("NO_COLOR") != "" || os.Getenv("TERM") == "dumb" {
+		return false
+	}
+	fi, err := os.Stdout.Stat()
+	return err == nil && fi.Mode()&os.ModeCharDevice != 0
 }

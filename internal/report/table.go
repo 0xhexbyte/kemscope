@@ -17,11 +17,26 @@ func s(p *string) string {
 	return *p
 }
 
+// verdictColor maps verdicts to ANSI colours. Every code has the same byte
+// length so tabwriter alignment survives.
+var verdictColor = map[string]string{
+	result.PQReady:                "\x1b[32m",
+	result.PQAcceptedNotPreferred: "\x1b[33m",
+	result.ClassicOnly:            "\x1b[31m",
+	result.PQIntolerant:           "\x1b[35m",
+	result.Unreachable:            "\x1b[90m",
+}
+
 // Table writes a per-endpoint table and the summary. Closed SSH ports are
-// hidden unless verbose.
-func Table(w io.Writer, r *result.Result, verbose bool) {
+// hidden unless verbose; color wraps the verdict column in ANSI colours.
+func Table(w io.Writer, r *result.Result, verbose, color bool) {
 	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "HOST\tPORT\tIP\tVERDICT\tPQ GROUP\tPREFERRED\tVERSION\tNOTES")
+	verdictHdr := "VERDICT"
+	if color {
+		// same invisible byte count as a painted verdict, keeps columns aligned
+		verdictHdr = "\x1b[39m" + verdictHdr + "\x1b[0m"
+	}
+	fmt.Fprintf(tw, "HOST\tPORT\tIP\t%s\tPQ GROUP\tPREFERRED\tVERSION\tNOTES\n", verdictHdr)
 	for _, h := range r.Hosts {
 		for _, e := range h.Endpoints {
 			if e.Proto == "ssh" && e.Verdict == result.Unreachable && !verbose {
@@ -53,12 +68,15 @@ func Table(w io.Writer, r *result.Result, verbose bool) {
 			}
 			pq, pref, ver := s(e.PQGroup), s(e.PreferredGroup), s(e.Version)
 			if e.Proto == "ssh" {
-				pq, pref, ver = strings.Join(e.PQKex, ","), "-", e.Banner
-				if pq == "" {
-					pq = "-"
+				pq, pref, ver = "-", "-", e.Banner
+				if len(e.PQKex) > 0 {
+					pq = e.PQKex[0]
+					if len(e.PQKex) > 1 {
+						pq += fmt.Sprintf(" (+%d)", len(e.PQKex)-1)
+					}
 				}
 			}
-			fmt.Fprintf(tw, "%s\t%d/%s\t%s\t%s\t%s\t%s\t%s\t%s\n", h.Name, e.Port, e.Proto, e.IP, e.Verdict, pq, pref, ver, strings.Join(notes, " "))
+			fmt.Fprintf(tw, "%s\t%d/%s\t%s\t%s\t%s\t%s\t%s\t%s\n", h.Name, e.Port, e.Proto, e.IP, paint(e.Verdict, color), pq, pref, ver, strings.Join(notes, " "))
 		}
 	}
 	tw.Flush()
@@ -80,4 +98,12 @@ func Table(w io.Writer, r *result.Result, verbose bool) {
 		fmt.Fprintln(w, "PARTIAL: the scan hit its deadline; some endpoints were not probed.")
 	}
 	fmt.Fprintln(w, "Key exchange only, point in time. CDN-fronted hosts: only the edge hop was tested.")
+}
+
+func paint(verdict string, color bool) string {
+	c, ok := verdictColor[verdict]
+	if !color || !ok {
+		return verdict
+	}
+	return c + verdict + "\x1b[0m"
 }
