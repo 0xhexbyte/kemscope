@@ -1,0 +1,8 @@
+/pqscan
+/pqscan-web
+/bin/
+*.db
+*.db-wal
+*.db-shm
+/testlab/certs/
+/tmp/
