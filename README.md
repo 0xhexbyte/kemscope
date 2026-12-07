@@ -255,3 +255,7 @@ testlab/             Docker lab + ClientHello-dropping middlebox
 kemscope performs ordinary TLS and SSH handshakes, the same as a browser or `ssh` client. It
 never authenticates or sends application data. Only scan systems you own or are authorised
 to assess.
+
+## License
+
+[MIT](LICENSE)
